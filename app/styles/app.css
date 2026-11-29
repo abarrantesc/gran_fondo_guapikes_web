@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+@import '@fontsource/barlow-condensed/700.css';
+@import '@fontsource/barlow-condensed/800.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/inter/800.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+
+@theme {
+  --color-lima: #d7e321;
+  --color-carbon: #151815;
+  --color-calido: #f5f4eb;
+  --color-bosque: #234638;
+  --color-piedra: #d9ddd5;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --color-lima-soft: #eef3b0;
+  --color-lima-oscuro: #5f6f0a;
+  --color-lima-oscuro: #5f6f0a; /* lima legible sobre fondos claros: 5.7:1 (el lima puro da 1.3:1) */
+  /* Paleta ampliada (2026-11-27): menos lima/beige, más verdes del trópico, caribe y un cálido de contraste. */
+  --color-selva: #163528;        /* header/footer oscuros */
+  --color-hoja: #1b7f4b;         /* verde de acción: texto blanco AA (5.0:1) */
+  --color-hoja-viva: #2fa866;    /* verde vivo: rellenos, iconos, líneas */
+  --color-menta: #e3f2e9;        /* fondo de sección verde muy suave */
+  --color-menta-fuerte: #c9e8d6;
+  --color-turquesa: #0e7c86;     /* Caribe: acentos, timeline */
+  --color-agua: #ddf1f2;         /* fondo de sección azul-verdoso suave */
+  --color-sol: #f29a2e;          /* cálido: etiquetas/hitos (solo relleno, texto carbón) */
+  --color-sol-suave: #fde9cc;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+:root {
+  --background: #ffffff;
+  --surface: #ffffff;
+  --surface-soft: #f5f4eb;
+  --text: #151815;
+  --muted: #4a554e;
+  --accent: #d7e321;
+  --border: #e3e6df;
+  --focus: #151815;
+  --error: #b3261e;
+  --success: #1f6b3a;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--background); color: var(--text); font-family: var(--font-sans); font-size: 1rem; line-height: 1.6; overflow-x: clip; }
+/* Títulos: Inter, peso 800, caja de oración y tamaños moderados (menos "plantilla"). Barlow Condensed queda para cifras (.font-display). */
+/* Títulos en mayúscula (pedido del cliente). Con caja alta el tracking negativo estorba: queda casi neutro. */
+h1, h2, h3 { font-family: var(--font-sans); font-weight: 800; line-height: 1.1; letter-spacing: -0.005em; text-transform: uppercase; }
+h1 { font-size: clamp(2rem, 1.35rem + 2.8vw, 3.75rem); }
+h2 { font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4rem); }
+/* Color de los títulos de sección. En @layer base para que las utilidades (text-white sobre fondos oscuros) tengan prioridad. */
+@layer base { h2, h3 { color: var(--color-text, #151815); } }
+/* Título con las letras en lima, sin contorno (pedido del cliente).
+   Nota: el lima sobre blanco queda por debajo del contraste AA; es una decisión de diseño asumida. */
+.title-mark { color: var(--color-lima); }
+h3 { font-size: clamp(1.125rem, 1rem + .6vw, 1.5rem); }
+.font-display { font-family: var(--font-display); letter-spacing: 0; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* Foco visible sobre fondos oscuros (el foco bosque no se distingue sobre carbón/bosque). */
+.bg-carbon :focus-visible, .bg-selva :focus-visible, .bg-hoja :focus-visible, .bg-black :focus-visible, [data-on-photo] :focus-visible,
+.bg-bosque :focus-visible { outline-color: var(--color-lima); }
